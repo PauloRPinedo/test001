@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CodeLab Explorer — Plataforma educacional para estudantes de programação aprenderem com projetos reais sugeridos por professores.">
+  <title>CodeLab Explorer — Aprenda Programação com Projetos Reais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/pages.css">
+</head>
+<body>
+
+<!-- ===== TOAST ===== -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo" id="nav-logo">
+      <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="10" fill="url(#lg1)"/>
+        <path d="M12 14L18 20L12 26" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="20" y1="26" x2="28" y2="26" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <defs><linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+      </svg>
+      <span>CodeLab <strong>Explorer</strong></span>
+    </a>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <!-- Estado logado -->
+      <div class="user-menu" id="user-menu" style="display:none">
+        <button class="user-avatar-btn" id="user-menu-btn">
+          <div class="avatar-circle-sm" id="user-initials-nav">--</div>
+          <span id="user-name-nav"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;opacity:.6"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="user-dropdown" id="user-dropdown">
+          <div class="user-dropdown-header">
+            <p id="dropdown-name">--</p>
+            <span id="dropdown-email">--</span>
+          </div>
+          <a href="pages/profile.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Perfil</a>
+          <a href="pages/admin.html" class="user-dropdown-item" id="admin-link" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Painel Admin</a>
+          <div class="user-dropdown-divider"></div>
+          <div class="user-dropdown-item danger" id="nav-logout-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sair</div>
+        </div>
+      </div>
+      <!-- Estado deslogado -->
+      <a href="pages/login.html" class="btn btn-ghost btn-sm" id="nav-login-btn" style="display:none">Entrar</a>
+      <a href="pages/login.html?tab=register" class="btn btn-primary btn-sm" id="nav-register-btn">Criar Conta</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobile-menu">
+  <ul class="mobile-nav-links">
+  </ul>
+  <div class="mobile-menu-separator"></div>
+  <ul class="mobile-nav-links">
+    <li><a href="pages/login.html" class="mobile-link">Entrar</a></li>
+    <li><a href="pages/login.html?tab=register" class="mobile-link">Criar Conta</a></li>
+  </ul>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-gradient-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up">
+      <span class="badge-pulse"></span>
+      <span>🚀 Plataforma de projetos para estudantes de programação</span>
+    </div>
+    <h1 class="hero-title fade-up delay-1">
+      Aprenda Programação com<br>
+      <span class="gradient-text">Projetos do Mundo Real</span>
+    </h1>
+    <p class="hero-subtitle fade-up delay-2">
+      Professores publicam projetos guiados, estudantes aprendem na prática.
+      Uma trilha de aprendizado personalizada para cada nível.
+    </p>
+    <div class="hero-ctas fade-up delay-3">
+      <a href="pages/login.html?tab=register" class="btn btn-primary btn-lg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        Criar Conta Grátis
+      </a>
+      <a href="pages/login.html" class="btn btn-ghost btn-lg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Já tenho conta
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== COMO FUNCIONA ===== -->
+<section class="section how-section">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">⚡ Como Funciona</span>
+      <h2 class="section-title">Simples, <span class="gradient-text">Direto ao Ponto</span></h2>
+      <p class="section-desc">Da ideia à implementação em três passos simples.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card fade-up delay-1">
+        <div class="step-num">1</div>
+        <h3>Crie sua Conta</h3>
+        <p>Cadastre-se gratuitamente como estudante ou professor. Em segundos você já tem acesso à plataforma.</p>
+      </div>
+      <div class="step-card fade-up delay-2">
+        <div class="step-num">2</div>
+        <h3>Explore Projetos</h3>
+        <p>Filtre por linguagem, dificuldade e categoria. Receba sugestões personalizadas baseadas no seu nível.</p>
+      </div>
+      <div class="step-card fade-up delay-3">
+        <div class="step-num">3</div>
+        <h3>Aprenda na Prática</h3>
+        <p>Siga guias passo a passo, resolva desafios e acompanhe sua evolução na trilha de aprendizado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARA QUEM ===== -->
+<section class="section" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="section-tag">👥 Para Quem é</span>
+      <h2 class="section-title">Uma plataforma para <span class="gradient-text">dois perfis</span></h2>
+    </div>
+    <div class="two-col-cards fade-up">
+      <div class="role-card">
+        <div class="role-icon">🎓</div>
+        <h3>Estudantes</h3>
+        <p>Acesse projetos curados por professores, siga trilhas de aprendizado e acompanhe seu progresso com métricas detalhadas.</p>
+        <ul class="role-features">
+          <li>✅ Projetos com guia passo a passo</li>
+          <li>✅ Trilha de aprendizado personalizada</li>
+          <li>✅ Desafios progressivos</li>
+          <li>✅ Histórico de progresso</li>
+        </ul>
+        <a href="pages/login.html?tab=register" class="btn btn-primary btn-block" style="margin-top:20px;">Começar Agora</a>
+      </div>
+      <div class="role-card role-card-accent">
+        <div class="role-icon">👨‍🏫</div>
+        <h3>Professores</h3>
+        <p>Publique projetos, crie guias detalhados, envie imagens e acompanhe o progresso dos seus alunos pelo painel admin.</p>
+        <ul class="role-features">
+          <li>✅ Publicar e gerenciar projetos</li>
+          <li>✅ Upload de imagens e materiais</li>
+          <li>✅ Painel de gestão completo</li>
+          <li>✅ Acompanhar alunos</li>
+        </ul>
+        <a href="pages/login.html?tab=register" class="btn btn-outline btn-block" style="margin-top:20px;">Cadastrar como Professor</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="section">
+  <div class="container">
+    <div class="cta-banner fade-up">
+      <h2>Pronto para Começar?</h2>
+      <p>Crie sua conta gratuitamente e tenha acesso a projetos reais, guias detalhados e uma trilha de aprendizado personalizada.</p>
+      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; position:relative;">
+        <a href="pages/login.html?tab=register" class="btn btn-white btn-xl">Criar Conta Gratuita</a>
+        <a href="pages/login.html" class="btn btn-lg" style="background:rgba(255,255,255,0.15); color:white; border:1px solid rgba(255,255,255,0.3);">Já tenho conta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo">
+          <svg class="logo-icon" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="url(#lgf)"/><path d="M12 14L18 20L12 26" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="26" x2="28" y2="26" stroke="white" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="lgf" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs></svg>
+          <span>CodeLab <strong>Explorer</strong></span>
+        </a>
+        <p>Plataforma educacional para estudantes de programação aprenderem através de projetos reais sugeridos por professores.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Acesso</h4>
+        <ul>
+          <li><a href="pages/login.html">Entrar</a></li>
+          <li><a href="pages/login.html?tab=register">Criar Conta</a></li>
+          <li><a href="pages/admin.html">Admin</a></li>
+        </ul>
+      </div>
+      <div class="footer-highlight">
+        <div class="footer-highlight-card">
+          <span class="footer-stat-num gradient-text">150+</span>
+          <span class="footer-stat-label">Projetos guiados</span>
+        </div>
+        <div class="footer-highlight-card">
+          <span class="footer-stat-num gradient-text">12</span>
+          <span class="footer-stat-label">Linguagens cobertas</span>
+        </div>
+        <div class="footer-highlight-card">
+          <span class="footer-stat-num gradient-text">3</span>
+          <span class="footer-stat-label">Níveis de dificuldade</span>
+        </div>
+        <div class="footer-highlight-card footer-highlight-card-wide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;color:var(--primary);"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Plataforma 100% gratuita para estudantes</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CodeLab Explorer. Todos os direitos reservados.</p>
+      <p class="footer-built">Construído por estudantes, para estudantes.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/core.js"></script>
+<script>
+/* ===== HERO CANVAS ===== */
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  function resize() { canvas.width = canvas.parentElement.clientWidth; canvas.height = canvas.parentElement.clientHeight; }
+  resize(); window.addEventListener('resize', resize);
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random()*canvas.width; this.y = Math.random()*canvas.height;
+      this.size = Math.random()*1.8+0.5;
+      this.vx = (Math.random()-.5)*.35; this.vy = (Math.random()-.5)*.35;
+      this.o = Math.random()*.55+.15;
+      const palette = ['124,58,237','37,99,235','236,72,153','34,211,238'];
+      this.c = palette[Math.floor(Math.random()*palette.length)];
+    }
+    update() { this.x+=this.vx; this.y+=this.vy; if(this.x<0||this.x>canvas.width||this.y<0||this.y>canvas.height) this.reset(); }
+    draw() { ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fillStyle=`rgba(${this.c},${this.o})`; ctx.fill(); }
+  }
+  const pts = Array.from({length:90},()=>new Particle());
+  function loop() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pts.forEach(p=>{p.update();p.draw();});
+    for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++) {
+      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<140){ ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.strokeStyle=`rgba(${pts[i].c},${.10*(1-d/140)})`; ctx.lineWidth=.6; ctx.stroke(); }
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Mostrar botão entrar se não logado (ajuste para quando tiver auth real)
+  const loginBtn = document.getElementById('nav-login-btn');
+  const registerBtn = document.getElementById('nav-register-btn');
+  if (loginBtn) loginBtn.style.display = 'flex';
+});
+</script>
+</body>
+</html>

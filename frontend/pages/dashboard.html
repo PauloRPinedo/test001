@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painel do estudante — Acompanhe seu progresso no CodeLab Explorer.">
+  <title>Meu Painel — CodeLab Explorer</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body>
+
+<div id="toast-container" class="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <svg class="logo-icon" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="url(#lgdb)"/><path d="M12 14L18 20L12 26" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="26" x2="28" y2="26" stroke="white" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="lgdb" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs></svg>
+      <span>CodeLab <strong>Explorer</strong></span>
+    </a>
+    <div style="flex:1;"></div>
+    <ul class="nav-links">
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="user-menu" id="user-menu" style="display:none">
+        <button class="user-avatar-btn" id="user-menu-btn">
+          <div class="avatar-circle-sm" id="user-initials-nav">--</div>
+          <span id="user-name-nav"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;opacity:.6"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="user-dropdown" id="user-dropdown">
+          <div class="user-dropdown-header"><p id="dropdown-name">--</p><span id="dropdown-email">--</span></div>
+          <a href="profile.html" class="user-dropdown-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Perfil</a>
+          <a href="admin.html" class="user-dropdown-item" id="admin-link" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admin</a>
+          <div class="user-dropdown-divider"></div>
+          <div class="user-dropdown-item danger" id="nav-logout-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sair</div>
+        </div>
+      </div>
+      <a href="login.html" class="btn btn-primary btn-sm" id="nav-login-btn">Entrar</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- DASHBOARD CONTENT -->
+<main class="dashboard-page">
+  <div class="container">
+    <div class="dashboard-grid">
+
+      <!-- Sidebar esquerda -->
+      <aside class="dash-sidebar">
+        <div class="dash-profile">
+          <div class="dash-avatar-circle" id="dash-avatar">--</div>
+          <h3 id="dash-name">Carregando...</h3>
+          <p id="dash-role-label">Estudante</p>
+        </div>
+        <nav class="dash-nav">
+          <div class="dash-nav-item active" data-section="overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Visão Geral
+          </div>
+          <div class="dash-nav-item" data-section="progress">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Meu Progresso
+          </div>
+          <div class="dash-nav-item" data-section="saved">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            Projetos Salvos
+          </div>
+          <div class="dash-nav-item" data-section="recommended">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            Recomendados
+          </div>
+          <a href="profile.html" class="dash-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Meu Perfil
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Conteúdo principal -->
+      <div class="dash-main">
+
+        <!-- Boas-vindas -->
+        <div class="dash-welcome">
+          <h2>Olá, <span id="welcome-name">estudante</span>! 👋</h2>
+          <p>Continue de onde parou. Você está indo muito bem!</p>
+        </div>
+
+        <!-- Seção: Visão Geral -->
+        <div class="dash-section" id="section-overview">
+          <div class="progress-cards" id="progress-cards-container">
+            <div style="grid-column:1/-1; text-align:center; padding:32px; color:var(--text-muted);">
+              <p style="font-size:.88rem;">Carregando seu progresso…</p>
+            </div>
+          </div>
+
+          <div class="dash-row">
+            <div class="dash-card">
+              <h3 class="dash-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Projetos em Andamento
+              </h3>
+              <div id="overview-in-progress">
+                <div style="text-align:center; padding:16px; color:var(--text-muted);">
+                  <p style="font-size:.88rem;">Carregando…</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-card">
+              <h3 class="dash-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Atividade Recente
+              </h3>
+              <div class="activity-timeline" id="overview-activity">
+                <div style="text-align:center; padding:16px; color:var(--text-muted);">
+                  <p style="font-size:.88rem;">Carregando…</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card" style="margin-top:24px;">
+            <h3 class="dash-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              Meus Projetos Salvos
+            </h3>
+            <div class="saved-grid-dash" id="overview-saved-grid">Carregando…</div>
+          </div>
+        </div>
+
+        <!-- Seção: Meu Progresso -->
+        <div class="dash-section" id="section-progress" style="display:none;">
+          <h2 class="dash-section-title" style="font-family:var(--font-heading); font-size:1.4rem; font-weight:700; margin-bottom:16px;">Meu Progresso</h2>
+
+          <div class="progress-cards" id="progress-stats-cards"></div>
+
+          <div class="dash-card" style="margin-top:24px;">
+            <h3 class="dash-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Projetos em Andamento
+            </h3>
+            <div id="progress-in-progress"></div>
+          </div>
+
+          <div class="dash-card" style="margin-top:24px;">
+            <h3 class="dash-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Projetos Concluídos
+            </h3>
+            <div id="progress-completed"></div>
+          </div>
+
+          <div class="dash-card" style="margin-top:24px;">
+            <h3 class="dash-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Atividade Recente
+            </h3>
+            <div class="activity-timeline" id="progress-activity"></div>
+          </div>
+        </div>
+
+        <!-- Seção: Projetos Salvos -->
+        <div class="dash-section" id="section-saved" style="display:none;">
+          <h2 class="dash-section-title" style="font-family:var(--font-heading); font-size:1.4rem; font-weight:700; margin-bottom:16px;">Projetos Salvos</h2>
+          <p style="color:var(--text-secondary); margin-bottom:24px; font-size:.94rem;">Sua coleção pessoal de projetos para retomar quando quiser.</p>
+          <div class="projects-grid" id="saved-projects-grid">Carregando…</div>
+        </div>
+
+        <!-- Seção: Recomendados -->
+        <div class="dash-section" id="section-recommended" style="display:none;">
+          <h2 class="dash-section-title" style="font-family:var(--font-heading); font-size:1.4rem; font-weight:700; margin-bottom:16px;">Recomendados para você</h2>
+          <p style="color:var(--text-secondary); margin-bottom:24px; font-size:.94rem;">Projetos populares que você ainda não enviou nem salvou.</p>
+          <div class="projects-grid" id="recommended-projects-grid">Carregando…</div>
+        </div>
+
+      </div><!-- /dash-main -->
+    </div><!-- /dashboard-grid -->
+  </div>
+</main>
+
+<script src="../js/api.js"></script>
+<script src="../js/core.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

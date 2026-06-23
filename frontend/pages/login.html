@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entrar ou criar conta no CodeLab Explorer — Plataforma de projetos para estudantes de programação.">
+  <title>Entrar — CodeLab Explorer</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/pages.css">
+</head>
+<body>
+
+<div id="toast-container" class="toast-container"></div>
+
+<!-- Minimal navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <svg class="logo-icon" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="url(#lgl)"/><path d="M12 14L18 20L12 26" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="26" x2="28" y2="26" stroke="white" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="lgl" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs></svg>
+      <span>CodeLab <strong>Explorer</strong></span>
+    </a>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- AUTH LAYOUT -->
+<main class="auth-page">
+  <div class="auth-layout">
+
+    <!-- Visual panel -->
+    <div class="auth-visual">
+      <div class="auth-visual-content">
+        <div class="auth-logo">
+          <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="rgba(255,255,255,.2)"/><path d="M12 14L18 20L12 26" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="26" x2="28" y2="26" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+          CodeLab Explorer
+        </div>
+        <h2>Aprenda programação com projetos reais</h2>
+        <p>Junte-se a milhares de estudantes que desenvolvem habilidades práticas através de projetos curados por professores.</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <span>+150 projetos em várias linguagens</span>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <span>Trilha de aprendizado personalizada</span>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <span>Projetos sugeridos por professores</span>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            </div>
+            <span>Conquistas e certificados de progresso</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form panel -->
+    <div class="auth-form-wrap">
+      <div class="auth-tabs">
+        <button class="auth-tab-btn active" data-tab="login">Entrar</button>
+        <button class="auth-tab-btn" data-tab="register">Criar Conta</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-tab-pane active" id="tab-login">
+        <h2 class="auth-form-title">Bem-vindo de volta!</h2>
+        <p class="auth-form-subtitle">Continue sua jornada de aprendizado.</p>
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">E-mail</label>
+            <input class="form-input" type="email" id="login-email" placeholder="seu@email.com" autocomplete="email">
+            <span class="form-error" id="login-email-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Senha</label>
+            <div style="position:relative;">
+              <input class="form-input" type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" style="padding-right:48px;">
+              <button type="button" id="toggle-login-pw" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);">
+                <svg id="eye-login" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <span class="form-error" id="login-pw-err"></span>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin:-12px 0 16px;">
+            <a href="#" id="open-forgot" style="font-size:.82rem;color:var(--primary);">Esqueci a senha</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">
+            <span id="login-label">Entrar</span>
+            <span id="login-spinner" style="display:none;">Entrando...</span>
+          </button>
+        </form>
+        <p class="auth-footer-text">Não tem conta? <a href="#" id="goto-register">Criar conta gratuita</a></p>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="auth-tab-pane" id="tab-register">
+        <h2 class="auth-form-title">Crie sua conta</h2>
+        <p class="auth-form-subtitle">Comece gratuitamente, sem cartão de crédito.</p>
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Nome completo</label>
+            <input class="form-input" type="text" id="reg-name" placeholder="Ana Beatriz" autocomplete="name">
+            <span class="form-error" id="reg-name-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">E-mail</label>
+            <input class="form-input" type="email" id="reg-email" placeholder="seu@email.com" autocomplete="email">
+            <span class="form-error" id="reg-email-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Senha</label>
+            <div style="position:relative;">
+              <input class="form-input" type="password" id="reg-password" placeholder="Mínimo 8 caracteres" style="padding-right:48px;" autocomplete="new-password">
+              <button type="button" id="toggle-reg-pw" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div id="pw-strength-bar" style="margin-top:8px; height:4px; border-radius:2px; background:var(--bg-tertiary); overflow:hidden;">
+              <div id="pw-strength-fill" style="height:100%; width:0%; border-radius:2px; transition: width .3s, background .3s;"></div>
+            </div>
+            <ul class="pw-requirements" id="pw-requirements" aria-live="polite">
+              <li data-req="length"><span class="pw-req-mark">○</span>Pelo menos 8 caracteres</li>
+              <li data-req="upper"><span class="pw-req-mark">○</span>Uma letra maiúscula</li>
+              <li data-req="lower"><span class="pw-req-mark">○</span>Uma letra minúscula</li>
+              <li data-req="digit"><span class="pw-req-mark">○</span>Um número</li>
+              <li data-req="special"><span class="pw-req-mark">○</span>Um caractere especial</li>
+            </ul>
+            <span class="form-error" id="reg-pw-err"></span>
+          </div>
+          <div class="form-group">
+            <label class="check-option" style="border:none; padding:0; gap:10px;">
+              <input type="checkbox" id="reg-is-teacher">
+              <span style="font-size:.88rem;">Sou professor e quero publicar projetos</span>
+            </label>
+          </div>
+          <div class="form-group" id="teacher-code-group" hidden>
+            <label class="form-label" for="reg-invitation-code">Código de convite (docente)</label>
+            <input class="form-input" type="text" id="reg-invitation-code" placeholder="Recebido da coordenação" autocomplete="off">
+            <span class="form-hint">Solicite o código à coordenação da plataforma.</span>
+            <span class="form-error" id="reg-code-err"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="register-submit">
+            <span id="reg-label">Criar Conta</span>
+            <span id="reg-spinner" style="display:none;">Criando...</span>
+          </button>
+        </form>
+        <p class="auth-footer-text">Já tem conta? <a href="#" id="goto-login">Entrar</a></p>
+      </div>
+    </div><!-- /auth-form-wrap -->
+  </div><!-- /auth-layout -->
+</main>
+
+<!-- Forgot password modal -->
+<div class="modal-backdrop" id="forgot-modal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3>Recuperar senha</h3>
+      <button class="modal-close-btn" id="forgot-close" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--text-secondary); font-size:.92rem; margin-bottom:20px;">
+        Informe seu e-mail. Se houver uma conta vinculada, enviaremos um link para criar uma nova senha.
+      </p>
+      <form id="forgot-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="forgot-email">E-mail</label>
+          <input class="form-input" type="email" id="forgot-email" placeholder="seu@email.com" autocomplete="email" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="forgot-submit">
+          <span id="forgot-label">Enviar link de recuperação</span>
+          <span id="forgot-spinner" style="display:none;">Enviando...</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/core.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Redireciona se já logado
+  if (API.isLoggedIn()) {
+    window.location.href = 'dashboard.html'; return;
+  }
+
+  // Tabs
+  const tabs   = document.querySelectorAll('.auth-tab-btn');
+  const panes  = document.querySelectorAll('.auth-tab-pane');
+  function switchTab(name) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    panes.forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+  }
+  tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+  document.getElementById('goto-register').addEventListener('click', e => { e.preventDefault(); switchTab('register'); });
+  document.getElementById('goto-login').addEventListener('click', e => { e.preventDefault(); switchTab('login'); });
+
+  // Open requested tab from ?tab=register|login
+  const initialTab = new URLSearchParams(window.location.search).get('tab');
+  if (initialTab === 'register' || initialTab === 'login') switchTab(initialTab);
+
+  // Show/hide password
+  function togglePw(inputId, btnId) {
+    const input = document.getElementById(inputId);
+    const btn = document.getElementById(btnId);
+    if (!input || !btn) return;
+    btn.addEventListener('click', () => {
+      input.type = input.type === 'password' ? 'text' : 'password';
+    });
+  }
+  togglePw('login-password', 'toggle-login-pw');
+  togglePw('reg-password', 'toggle-reg-pw');
+
+  // Password complexity: enforce 8+ chars, upper, lower, digit, special
+  const PW_RULES = {
+    length:  (v) => v.length >= 8,
+    upper:   (v) => /[A-Z]/.test(v),
+    lower:   (v) => /[a-z]/.test(v),
+    digit:   (v) => /[0-9]/.test(v),
+    special: (v) => /[^A-Za-z0-9]/.test(v),
+  };
+  const STRENGTH_STEPS = [
+    ['20%', '#ef4444'], ['40%', '#f59e0b'],
+    ['60%', '#eab308'], ['80%', '#06b6d4'], ['100%', '#10b981'],
+  ];
+  const regPw  = document.getElementById('reg-password');
+  const fill   = document.getElementById('pw-strength-fill');
+  const reqLis = document.querySelectorAll('#pw-requirements li');
+
+  function evaluatePassword(value) {
+    const passed = {};
+    let score = 0;
+    for (const key in PW_RULES) {
+      const ok = PW_RULES[key](value);
+      passed[key] = ok;
+      if (ok) score++;
+    }
+    return { passed, score, valid: score === 5 };
+  }
+  function renderPasswordState(value) {
+    const { passed, score } = evaluatePassword(value);
+    reqLis.forEach((li) => {
+      const key = li.dataset.req;
+      const mark = li.querySelector('.pw-req-mark');
+      const ok = !!passed[key];
+      li.classList.toggle('met', ok);
+      mark.textContent = ok ? '✓' : '○';
+    });
+    if (!value) { fill.style.width = '0%'; return; }
+    const [w, c] = STRENGTH_STEPS[Math.max(0, score - 1)] || STRENGTH_STEPS[0];
+    fill.style.width = w;
+    fill.style.background = c;
+  }
+  if (regPw) {
+    regPw.addEventListener('input', () => renderPasswordState(regPw.value));
+    renderPasswordState('');
+  }
+
+  // Teacher checkbox toggles invitation code field
+  const teacherChk = document.getElementById('reg-is-teacher');
+  const codeGroup  = document.getElementById('teacher-code-group');
+  const codeInput  = document.getElementById('reg-invitation-code');
+  if (teacherChk) {
+    teacherChk.addEventListener('change', () => {
+      codeGroup.hidden = !teacherChk.checked;
+      if (!teacherChk.checked) codeInput.value = '';
+    });
+  }
+
+  // LOGIN
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    if (!email || !password) { showToast('Preencha e-mail e senha.', 'error'); return; }
+    document.getElementById('login-label').style.display = 'none';
+    document.getElementById('login-spinner').style.display = 'inline';
+    const res = await API.login({ email, password });
+    document.getElementById('login-label').style.display = 'inline';
+    document.getElementById('login-spinner').style.display = 'none';
+    if (!res.ok) { showToast(res.error, 'error'); return; }
+    showToast(`Bem-vindo, ${res.data.user.name.split(' ')[0]}!`, 'success');
+    const dest = res.data.user.role === 'admin'   ? 'admin.html'
+               : res.data.user.role === 'teacher' ? 'teacher.html'
+               : 'dashboard.html';
+    setTimeout(() => { window.location.href = dest; }, 800);
+  });
+
+  // REGISTER
+  document.getElementById('register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name     = document.getElementById('reg-name').value.trim();
+    const email    = document.getElementById('reg-email').value.trim();
+    const password = document.getElementById('reg-password').value;
+    const isTeacher = teacherChk.checked;
+    const invitationCode = codeInput.value.trim();
+
+    if (!name)  { showToast('Informe seu nome completo.', 'error'); return; }
+    if (!email) { showToast('Informe um e-mail válido.', 'error'); return; }
+
+    const { valid } = evaluatePassword(password);
+    if (!valid) {
+      showToast('A senha não atende todos os requisitos.', 'error');
+      regPw.focus();
+      return;
+    }
+
+    if (isTeacher && !invitationCode) {
+      showToast('Informe o código de convite de docente.', 'error');
+      codeInput.focus();
+      return;
+    }
+
+    document.getElementById('reg-label').style.display = 'none';
+    document.getElementById('reg-spinner').style.display = 'inline';
+    const res = await API.register({
+      name, email, password,
+      ...(isTeacher ? { role: 'admin', invitation_code: invitationCode } : {}),
+    });
+    document.getElementById('reg-label').style.display = 'inline';
+    document.getElementById('reg-spinner').style.display = 'none';
+    if (!res.ok) { showToast(res.error, 'error'); return; }
+    showToast(`Conta criada! Bem-vindo, ${res.data.user.name.split(' ')[0]}!`, 'success');
+    const dest = res.data.user.role === 'admin'   ? 'admin.html'
+               : res.data.user.role === 'teacher' ? 'teacher.html'
+               : 'dashboard.html';
+    setTimeout(() => { window.location.href = dest; }, 900);
+  });
+
+  // FORGOT PASSWORD MODAL
+  const forgotModal = document.getElementById('forgot-modal');
+  const openForgot  = document.getElementById('open-forgot');
+  const closeForgot = document.getElementById('forgot-close');
+  function openModal()  { forgotModal.classList.add('active'); document.getElementById('forgot-email').focus(); }
+  function closeModal() { forgotModal.classList.remove('active'); }
+  openForgot.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+  closeForgot.addEventListener('click', closeModal);
+  forgotModal.addEventListener('click', (e) => { if (e.target === forgotModal) closeModal(); });
+
+  document.getElementById('forgot-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('forgot-email').value.trim();
+    if (!email) return;
+    document.getElementById('forgot-label').style.display = 'none';
+    document.getElementById('forgot-spinner').style.display = 'inline';
+    const res = await API.forgotPassword({ email });
+    document.getElementById('forgot-label').style.display = 'inline';
+    document.getElementById('forgot-spinner').style.display = 'none';
+    if (!res.ok) { showToast(res.error || 'Erro ao processar pedido.', 'error'); return; }
+    showToast('Se o e-mail estiver cadastrado, você receberá um link em instantes.', 'success');
+    closeModal();
+  });
+});
+</script>
+</body>
+</html>
